@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0b0b;
+  --surface: #171717;
+  --surface-light: #222222;
+  --gold: #d4af37;
+  --gold-hover: #e5c558;
+  --text: #f8f8f8;
+  --muted: #b5b5b5;
+  --border: rgba(255, 255, 255, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+/* Paragraphs */
+
+p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Links */
+
+a {
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--gold);
+}
+
+/* Buttons */
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: var(--gold);
+  color: black;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: all .3s ease;
+  box-shadow: 0 10px 30px rgba(212,175,55,.25);
+}
+
+.btn-gold:hover {
+  background: var(--gold-hover);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: 1px solid white;
+  color: white;
+  transition: .3s;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: black;
+}
+
+/* Cards */
+
+.glass-card {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+}
+
+.section {
+  padding: 6rem 1.5rem;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-hover);
+}
+
+/* Text Selection */
+
+::selection {
+  background: var(--gold);
+  color: black;
+}
+
+/* Inputs */
+
+input,
+textarea,
+select {
+  transition: .3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(212,175,55,.2);
+}
+
+/* Images */
+
+img {
+  user-select: none;
+}
+
+/* Smooth Animations */
+
+* {
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    transform,
+    box-shadow;
+  transition-duration: .3s;
 }
